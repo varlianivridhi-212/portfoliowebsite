@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui,Segoe UI,sans-serif" font-size="14" text-anchor="middle">
+<rect width="760" height="360" fill="#1f2529"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a84e"/></marker></defs>
+<text x="380" y="30" fill="#e6e8e6" font-size="18" font-weight="600">Flare system case study</text>
+<rect x="20" y="160" width="130" height="80" rx="6" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<text x="85.0" y="196.0" fill="#e6e8e6" >Relief valves</text>
+<text x="85.0" y="214.0" fill="#e6e8e6" >from 5 units</text>
+<text x="85" y="262" fill="#98a19f" font-size="12">100,000 kg/h methane</text>
+<path d="M150 200H228" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<text x="189" y="188" fill="#98a19f" font-size="12">Headers</text>
+<rect x="230" y="165" width="170" height="70" rx="35" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<text x="315.0" y="205.0" fill="#e6e8e6" >Knockout drum</text>
+<text x="315" y="258" fill="#98a19f" font-size="12">≈3.2 m dia × 11 m</text>
+<path d="M400 200H468" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="470" y="145" width="90" height="110" rx="20" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<text x="515.0" y="196.0" fill="#e6e8e6" >Liquid</text>
+<text x="515.0" y="214.0" fill="#e6e8e6" >seal drum</text>
+<text x="515" y="278" fill="#98a19f" font-size="12">1.4 m dia</text>
+<path d="M560 200H658" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="660" y="105" width="30" height="190" rx="3" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<path d="M675 105V75" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<path d="M675 38C694 54 691 72 675 74C659 72 662 56 675 38Z" fill="#e0a84e"/>
+<text x="675" y="315" fill="#e6e8e6" >Flare stack</text>
+<text x="675" y="333" fill="#98a19f" font-size="12">≈40 m high, 0.55 m tip</text>
+<text x="270" y="335" fill="#98a19f" font-size="12">Schematic of calculated sizes; not to scale</text>
+</svg>

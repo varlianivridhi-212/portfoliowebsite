@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui,Segoe UI,sans-serif" font-size="14" text-anchor="middle">
+<rect width="760" height="360" fill="#1f2529"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a84e"/></marker></defs>
+<text x="380" y="30" fill="#e6e8e6" font-size="18" font-weight="600">TAME process simulation in DWSIM</text>
+<text x="380" y="54" fill="#e0a84e" >2-methyl-1-butene + methanol ⇌ TAME</text>
+<text x="70" y="122" fill="#e6e8e6" >Methanol +</text>
+<text x="70" y="140" fill="#e6e8e6" >2-methyl-1-butene</text>
+<path d="M20 170H138" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="140" y="140" width="110" height="60" rx="6" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<text x="195.0" y="166.0" fill="#e6e8e6" >Gibbs</text>
+<text x="195.0" y="184.0" fill="#e6e8e6" >reactor</text>
+<path d="M250 170H358" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="360" y="110" width="80" height="150" rx="30" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<text x="400.0" y="181.0" fill="#e6e8e6" >Column</text>
+<text x="400.0" y="199.0" fill="#e6e8e6" >1</text>
+<path d="M400 110V90H500V190H558" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="212" fill="#e6e8e6" >D1</text>
+<rect x="560" y="120" width="80" height="150" rx="30" fill="#161a1d" stroke="#e6e8e6" stroke-width="1.5"/>
+<text x="600.0" y="191.0" fill="#e6e8e6" >Column</text>
+<text x="600.0" y="209.0" fill="#e6e8e6" >2</text>
+<path d="M600 120V75H305V167" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<text x="465" y="68" fill="#98a19f" font-size="12">D2 recycle: unreacted 2-methyl-1-butene + methanol</text>
+<path d="M400 260V300H450" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="298" fill="#e6e8e6" >B1: TAME</text>
+<text x="500" y="316" fill="#98a19f" font-size="12">~100 mol%</text>
+<path d="M600 270V300H650" fill="none" stroke="#e0a84e" stroke-width="2" marker-end="url(#a)"/>
+<text x="700" y="298" fill="#e6e8e6" >B2: TAME</text>
+<text x="700" y="316" fill="#98a19f" font-size="12">89.5 mol%</text>
+<text x="380" y="345" fill="#98a19f" font-size="12">Redrawn from Figures 1 and 2 of the paper (IJARESM, 2024). Simulated results.</text>
+</svg>
