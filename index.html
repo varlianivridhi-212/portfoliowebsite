@@ -51,9 +51,14 @@ aside img:hover{filter:none;transform:scale(1.08) rotate(-3deg);box-shadow:0 0 2
 .detail{margin-top:10px}
 .detail strong{display:block;font:.75rem var(--mono);color:var(--on)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+#glow{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(500px circle at var(--x,-999px) var(--y,-999px),rgba(224,168,78,.13),transparent 70%)}
+@media(prefers-reduced-motion:reduce){#net,#glow{display:none}}
 </style>
 </head>
 <body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
 <div class="wrap">
 <aside>
   <img src="vridhi.jpeg" alt="Vridhi Varliani" onerror="this.remove()">
@@ -91,12 +96,12 @@ const ME = {
     {title:"Event Head and Industrial Envoy", place:"IIChE Student Chapter, TSEC | May 2023 – Apr 2024", points:["Co-led a 25-member team delivering Chemergence, a technical symposium, and liaised with industry partners."]}
   ],
   education: [
-    {title:"M.S. in Engineering Management", place:"University of Massachusetts Amherst | Expected 2027", points:["Coursework: Supply Chain Management, Human Factors Design Engineering, Technical Project Management, Descriptive Analytics, Engineering Leadership and Entrepreneurship"]},
+    {title:"M.S. in Engineering Management", place:"University of Massachusetts Amherst | Expected May 2027", points:["Coursework: Supply Chain Management, Human Factors Design Engineering, Technical Project Management, Descriptive Analytics, Engineering Leadership and Entrepreneurship"]},
     {title:"B.E. in Chemical Engineering", place:"Thadomal Shahani Engineering College, Mumbai | 2021 – 2025", points:["Coursework: Operations Management, Process Economics, Heat Transfer, Reaction Engineering, Energy Systems Design"]}
   ],
   projects: [
     {"type": "Process", "title": "TAME process simulation in DWSIM", "image": "tame-process.svg", "text": "Co-authored study of tert-amyl methyl ether (TAME), a gasoline additive, with a separation section that uses distillation instead of water extraction.", "approach": "Modeled a Gibbs reactor, two distillation columns and a recycle stream in DWSIM with the UNIFAC-LL package, for a 7,000 kg/h feed of methanol and 2-methyl-1-butene.", "result": "Simulated TAME purity of about 100 mol% at the first column bottoms and 89.5 mol% at the second. Published in IJARESM, Vol. 12, Issue 10, October 2024."},
-    {"type": "Process", "title": "Flare system design study", "image": "flare-system.svg", "text": "Unpublished study of flare system components and process design, with a case study of methane relief from five units of a natural gas liquids plant at a maximum load of 100,000 kg/h.", "approach": "Worked through sizing methods for flare headers, knockout drum, liquid seal drum and flare stack, using the simple and Brzustowski–Sommer approaches for the stack. API Standard 521 is among the references.", "result": "Calculated a 0.55 m flare tip diameter, a stack height of about 40 m, a horizontal knockout drum of about 3.2 m diameter by 11 m length, and a 1.4 m diameter liquid seal drum."},
+    {"type": "Process", "title": "Flare system design study", "image": "flare-system.svg", "text": "First author of an unpublished study of flare system components and process design, with a case study of methane relief from five units of a natural gas liquids plant at a maximum load of 100,000 kg/h.", "approach": "Worked through sizing methods for flare headers, knockout drum, liquid seal drum and flare stack, using the simple and Brzustowski–Sommer approaches for the stack. API Standard 521 is among the references.", "result": "Calculated a 0.55 m flare tip diameter, a stack height of about 40 m, a horizontal knockout drum of about 3.2 m diameter by 11 m length, and a 1.4 m diameter liquid seal drum."},
     {"type": "Process", "title": "Magnetic nanoparticle synthesis", "image": "", "text": "Improved the efficiency and reproducibility of magnetic nanoparticle synthesis experiments in a research laboratory.", "approach": "Documented process parameters, refined step-by-step methods and standardized synthesis conditions to reduce variability.", "result": "Reduced repeated experiments by 15%, saving laboratory time and resources and improving consistency across the team."},
     {"type": "Research", "title": "Decision support for carbon capture in cement plants", "image": "", "text": "Article on the challenge cement plants face in selecting a carbon capture solution to lower CO₂ emissions.", "approach": "Examined how a decision-support framework can help industrial teams compare the available options.", "result": "Published on LinkedIn, covering cost, feasibility and long-term impact."},
     {"type": "Research", "title": "Carbon sequestration", "image": "carbonseq.jpeg", "text": "Evaluated carbon sequestration techniques and their environmental and ecological impact.", "approach": "Compared eight nature-based and technological strategies using scientific literature and environmental datasets.", "result": "Identified co-benefits for biodiversity, soil health and water quality; presented at an academic conference and contributed to a report."}
@@ -152,11 +157,41 @@ document.querySelectorAll("main section").forEach(x => watch.observe(x));
 
 /* ===== Animations ===== */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // text scramble on the name
+  const h = $("name"), full = h.textContent, chars = "!<>-_/[]{}=+*^?#";
+  let f = 0;
+  const scramble = () => {
+    h.textContent = [...full].map((c,i) => c === " " || f > i*2+10 ? c : chars[Math.random()*chars.length|0]).join("");
+    if (f++ < full.length*2+11) requestAnimationFrame(scramble);
+  };
+  scramble(); h.onmouseenter = () => { if (f > full.length*2+11) { f = 0; scramble(); } };
+
+  addEventListener("pointermove", e => { $("glow").style.setProperty("--x", e.clientX+"px"); $("glow").style.setProperty("--y", e.clientY+"px"); });
+
   // scroll reveal
   document.documentElement.classList.add("js");
   const show = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); show.unobserve(e.target); } }));
   document.querySelectorAll("main h2, .row").forEach(x => { x.classList.add("reveal"); show.observe(x); });
 
+  // drifting molecules that bond with each other and the pointer
+  const cv = $("net"), cx = cv.getContext("2d"), mouse = {x:-999,y:-999};
+  let dots = [];
+  const size = () => { cv.width = innerWidth; cv.height = innerHeight; dots = Array.from({length: Math.min(70, innerWidth/18|0)}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5})); };
+  size(); addEventListener("resize", size);
+  addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  const line = (a,b,max) => { const d = Math.hypot(a.x-b.x, a.y-b.y); if (d < max) { cx.strokeStyle = `rgba(224,168,78,${(1-d/max)*.5})`; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); } };
+  (function draw(){
+    cx.clearRect(0,0,cv.width,cv.height); cx.fillStyle = "#e0a84e";
+    dots.forEach((d,i) => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > cv.width) d.vx *= -1;
+      if (d.y < 0 || d.y > cv.height) d.vy *= -1;
+      cx.beginPath(); cx.arc(d.x,d.y,2,0,7); cx.fill();
+      dots.slice(i+1).forEach(e => line(d,e,110));
+      line(d,mouse,170);
+    });
+    requestAnimationFrame(draw);
+  })();
 }
 </script>
 </body>
